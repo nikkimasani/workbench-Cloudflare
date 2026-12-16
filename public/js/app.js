@@ -2,7 +2,7 @@ window.App = (function () {
   const { md, esc } = Player;
   const main = document.getElementById('main');
   const C = Catalog.courses;
-  let player = null, routeId = 0;
+  let player = null, routeId = 0, cleanup = null;
 
   const ICON = {
     video: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z" fill="currentColor" stroke="none"/></svg>',
@@ -70,7 +70,7 @@ window.App = (function () {
           <h1>${esc(c.title)}</h1>
           <p class="sub">${esc(c.subtitle)}</p>
           <p class="by">Taught by the <b>Workbench team</b></p>
-          <div class="hero-cta"><a class="btn" href="${startHref}">${started ? (p === 100 ? 'Review course' : 'Resume course') : 'Start course'}</a><span class="free">Free · No account needed</span></div>
+          <div class="hero-cta"><a class="btn" href="${startHref}">${started ? (p === 100 ? 'Review course' : 'Resume course') : 'Start course'}</a><a class="btn ghost" href="#/listen/${c.id}">Listen to the lessons</a><span class="free">Free · No account needed</span></div>
           ${started ? `<div class="cprog">${bar(p)}<span>${p}% complete</span></div>` : ''}
         </div>
         <div class="chero-art">${Catalog.cover(c)}</div>
@@ -118,7 +118,7 @@ window.App = (function () {
         </aside>
         <div class="scrim" hidden></div>
         <section class="lmain">
-          <div class="lhead"><button class="btn ghost sm open-side">${ICON.menu}<span>Course outline</span></button><span class="lcrumb">Module ${it.module.n} · ${esc(it.module.title)}</span></div>
+          <div class="lhead"><button class="btn ghost sm open-side">${ICON.menu}<span>Course outline</span></button><span class="lcrumb">Module ${it.module.n} · ${esc(it.module.title)}</span><span class="lhead-r">${it.type === 'video' ? `<a class="btn ghost sm" href="#/listen/${c.id}/${encodeURIComponent(it.id)}">Listen only</a>` : ''}</span></div>
           <div class="lcontent"><div class="ltype">${ICON[it.type]}<span>${Catalog.TYPE[it.type]} · ${it.minutes} min</span></div><h1>${esc(it.title)}</h1><div class="lbody"></div></div>
           <div class="lfoot">
             ${prev ? `<a class="btn ghost" href="${href(prev)}">Previous</a>` : '<span></span>'}
@@ -146,7 +146,8 @@ window.App = (function () {
     setState();
     const my = ++routeId;
     const T = { video: vVideo, reading: vReading, practice: vPractice, quiz: vQuiz, assignment: vAssignment, project: vProject }[it.type];
-    T(body, it, c, complete, () => my === routeId, state);
+    main.querySelector('.lhead-r').append(Features.bookmarkBtn(it));
+    Promise.resolve(T(body, it, c, complete, () => my === routeId, state)).then(() => { if (my === routeId && ['video', 'reading', 'assignment', 'project'].includes(it.type)) Features.itemExtras(main.querySelector('.lmain'), it); });
   }
 
   async function vVideo(body, it, c, complete, alive) {
@@ -183,7 +184,7 @@ window.App = (function () {
           body.querySelectorAll(`[data-q="${i}"]`).forEach((x, j) => { if (j === q.answer) x.classList.add('right'); else if (j === picks[i]) x.classList.add('wrong'); });
           body.querySelectorAll('.qwhy')[i].innerHTML = `<div class="feed ${ok ? 'ok' : 'no'}"><b>${ok ? 'Correct.' : 'Incorrect.'}</b> ${md(q.why)}</div>`;
         });
-        Store.setQuiz(it.id, sc);
+        Store.setQuiz(it.id, sc); Store.enroll(it.questions.map((_, i) => it.id + '#' + i)); updateNav();
         const pass = sc >= need; if (pass) complete();
         e.currentTarget.textContent = 'Retake quiz'; e.currentTarget.onclick = () => { run(); window.scrollTo(0, 0); };
         body.querySelector('.res').innerHTML = `<div class="result ${pass ? 'pass' : 'fail'}"><b>${pass ? 'Passed' : 'Not passed yet'}: ${sc} of ${n} (${Math.round((sc / n) * 100)}%)</b><p>${pass ? 'Nice work. Review any explanations above, then move on.' : `You need ${need} of ${n}. Read the explanations above, review the module, then retake it.`}</p></div>`;
@@ -222,17 +223,18 @@ window.App = (function () {
   /* ---------- my learning ---------- */
   function learning() {
     nav('learning');
-    const started = C.filter((c) => Store.started(c.id));
+    const started = C.filter((c) => Store.started(c.id) || Store.pct(c) > 0);
     main.innerHTML = `<div class="wrap page"><h1 class="ph">My learning</h1>
+      ${learnTools()}
       ${started.length ? '' : `<div class="empty"><p>You haven’t started a course yet.</p><a class="btn" href="#/course/${C[0].id}">Start with AI at work</a></div>`}
       <div class="mylist">${started.map((c) => { const p = Store.pct(c), r = resumeItem(c); return `<div class="myc"><div class="myc-img">${Catalog.cover(c)}</div><div class="myc-b"><h3><a href="#/course/${c.id}">${esc(c.title)}</a></h3>${bar(p)}<p>${p}% complete${p < 100 ? ` · Next: ${esc(nextItem(c).title)}` : ''}</p><div class="hero-cta">${p === 100 ? `<a class="btn" href="#/cert/${c.id}">View certificate</a>` : `<a class="btn" href="#/learn/${c.id}/${encodeURIComponent(r.id)}">Resume</a>`}</div></div></div>`; }).join('')}</div>
-      <h2 class="sec-h" style="margin-top:48px">Move your progress to another device</h2>
-      <p class="hint">Progress is saved in this browser. Copy your code here and paste it on your other device.</p>
+      <h2 class="sec-h" style="margin-top:48px">Move your progress without an account</h2>
+      <p class="hint">The easiest way is to <a href="#/account">sign in</a> on each device. If you’d rather not, copy your progress code here and paste it on your other device.</p>
       <div class="markrow left"><button class="btn ghost ex">Copy my progress code</button><button class="btn ghost rs">Start over</button></div>
       <textarea id="pcode" class="sub-ta short" placeholder="Paste a progress code from another device" aria-label="Progress code"></textarea>
-      <div class="markrow left"><button class="btn im">Restore progress</button></div></div>`;
+      <div class="markrow left"><button class="btn restore">Restore progress</button></div></div>`;
     main.querySelector('.ex').onclick = () => Activities.copy(Store.export());
-    main.querySelector('.im').onclick = () => { const v = main.querySelector('#pcode').value; if (!v.trim()) return toast('Paste a code first'); try { Store.import(v); toast('Progress restored'); learning(); } catch (e) { toast('That code didn’t work. Copy the whole code and try again.'); } };
+    main.querySelector('.restore').onclick = () => { const v = main.querySelector('#pcode').value; if (!v.trim()) return toast('Paste a code first'); try { Store.import(v); toast('Progress restored'); learning(); } catch (e) { toast('That code didn’t work. Copy the whole code and try again.'); } };
     const rs = main.querySelector('.rs'); let armed = false;
     rs.onclick = () => { if (!armed) { armed = true; rs.textContent = 'Tap again to clear all progress'; setTimeout(() => { armed = false; rs.textContent = 'Start over'; }, 4000); return; } Store.reset(); toast('Progress cleared'); learning(); };
   }
@@ -262,20 +264,35 @@ window.App = (function () {
   }
 
   function route() {
-    if (player) { player.destroy(); player = null; } routeId++;
+    if (player) { player.destroy(); player = null; } if (cleanup) { cleanup(); cleanup = null; } document.onselectionchange = null; routeId++;
     const h = location.hash.replace(/^#\/?/, '');
     const [v, a, ...rest] = h.split('/');
     const b = rest.join('/');
     if (v === 'course') coursePage(a);
     else if (v === 'learn') learn(a, decodeURIComponent(b));
     else if (v === 'learning') learning();
+    else if (v === 'listen') Features.listen(a, decodeURIComponent(b));
+    else if (v === 'prompts') Features.prompts();
+    else if (v === 'review') Features.review();
+    else if (v === 'notes') Features.notesPage();
+    else if (v === 'account') Features.account();
     else if (v === 'cert') cert(a);
     else if (h === 'courses') { home(); setTimeout(() => document.getElementById('courses')?.scrollIntoView(), 0); return; }
     else home();
-    window.scrollTo(0, 0); main.focus({ preventScroll: true });
+    window.scrollTo(0, 0); main.focus({ preventScroll: true }); updateNav();
   }
+  function updateNav() {
+    const n = Store.due().length, r = document.querySelector('[data-nav="review"]'), acc = document.querySelector('[data-nav="account"]');
+    if (r) r.innerHTML = 'Review' + (n ? ` <span class="badge">${n}</span>` : '');
+    if (acc) acc.textContent = Sync.user() ? 'Account' : 'Sign in';
+  }
+  function learnTools() {
+    const due = Store.due().length, notes = Store.notes().length, bms = Store.bookmarks().length;
+    return `<div class="tools"><a href="#/review"><b>${due ? due + ' to review' : 'Review'}</b><span>${due ? 'Quiz questions due today' : 'Spaced review of quiz questions'}</span></a><a href="#/notes"><b>My notes</b><span>${notes} note${notes === 1 ? '' : 's'} · ${bms} saved</span></a><a href="#/prompts"><b>Prompt library</b><span>${Features.promptCount()} ready-to-use prompts</span></a><a href="#/account"><b>${Sync.user() ? 'Synced' : 'Sync devices'}</b><span>${Sync.user() ? esc(Sync.user().email) : 'Sign in to sync progress'}</span></a></div>`;
+  }
+  Sync.subscribe(() => { updateNav(); const h = location.hash; if (/^#\/(account|learning)/.test(h)) route(); });
   window.addEventListener('hashchange', route);
   document.addEventListener('DOMContentLoaded', route);
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
-  return { toast, route };
+  return { toast, route, ICON, bar, nav, updateNav, player: () => player, setCleanup: (f) => (cleanup = f) };
 })();

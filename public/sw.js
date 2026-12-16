@@ -1,6 +1,6 @@
-const CACHE = 'workbench-v2';
+const CACHE = 'workbench-v3';
 const CORE = ['./', 'index.html', 'styles.css', 'manifest.json', 'icons/icon.svg', 'icons/icon-192.png',
-  'js/catalog.js', 'js/store.js', 'js/player.js', 'js/activities.js', 'js/app.js',
+  'js/catalog.js', 'js/store.js', 'js/player.js', 'js/activities.js', 'js/sync.js', 'js/app.js', 'js/features.js',
   'content/course-ai-at-work.js', 'content/course-vibe-coding.js', 'content/course-ai-marketing.js',
   'content/plus-ai-at-work.js', 'content/plus-vibe-coding.js', 'content/plus-ai-marketing.js'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting())); });

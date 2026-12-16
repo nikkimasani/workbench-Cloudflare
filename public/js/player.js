@@ -163,7 +163,7 @@ window.Player = (function () {
     root.querySelectorAll('[data-t]').forEach((el) => el.addEventListener('click', () => { setT(+el.dataset.t + 0.01); if (!playing) play(); }));
 
     show(0); tick(); slide.querySelectorAll('.rv').forEach((e) => e.classList.add('in'));
-    return { destroy() { playing = false; cancelAnimationFrame(raf); if (audio) { audio.pause(); audio.src = ''; } }, duration: D, silent: !!timing.silent };
+    return { destroy() { playing = false; cancelAnimationFrame(raf); if (audio) { audio.pause(); audio.src = ''; } }, duration: D, silent: !!timing.silent, time: () => now(), seek(t) { setT(t); if (!playing) play(); }, line() { const t = now(); let k = -1; for (let i = 0; i < flat.length; i++) { if (flat[i].t <= t + 0.05) k = i; else break; } return k >= 0 ? flat[k].text : ''; } };
   }
   return { create, md, esc, fmt };
 })();
