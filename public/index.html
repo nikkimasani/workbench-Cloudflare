@@ -4,29 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Workbench — practical AI courses</title>
-<meta name="claude:search" content="A free online academy with three hands-on AI courses: AI at work, vibe coding, and AI for marketing. Each lesson has a narrated animated video with captions, lesson notes, tap-based practice activities, a quiz and a real-work assignment, plus progress tracking and printable certificates. Styled like a workshop bench with a green cutting mat and a yellow measuring tape. Similar to an online course platform or LMS.">
-<meta name="description" content="Hands-on AI courses: narrated lessons, practice activities and real-work assignments.">
-<meta name="theme-color" content="#24453F">
+<meta name="claude:search" content="Workbench is a free online course platform with three practical AI courses: AI at work, vibe coding, and AI for marketing. Each course has five modules with narrated video lessons and transcripts, readings with a running case study, practice activities, graded quizzes and a final project, plus progress tracking and a certificate. Laid out like Coursera or an LMS: course pages with syllabus, a learning view with an outline sidebar.">
+<meta name="description" content="Free, practical AI courses with narrated video lessons, case studies, practice, quizzes and projects.">
+<meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400..800;1,400&family=Source+Serif+4:opsz,wght@8..60,500..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="bar">
-  <a class="brand" href="#/" aria-label="Workbench home">
-    <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect x="2" y="6" width="28" height="20" rx="3" fill="#24453F"/><path d="M6 26V12M11 26v-6M16 26V12M21 26v-6M26 26V12" stroke="#F2C230" stroke-width="2"/></svg>
+<header class="top" id="top">
+  <a class="logo" href="#/" aria-label="Workbench home">
+    <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="7" fill="#145A4A"/><path d="M7 21h18" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M9 21v-4M13 21v-7M17 21v-3M21 21v-9" stroke="#F2C230" stroke-width="2.4" stroke-linecap="round"/></svg>
     <span>Workbench</span>
   </a>
-  <nav class="nav">
+  <nav class="topnav" aria-label="Main">
     <a href="#/" data-nav="home">Courses</a>
-    <a href="#/progress" data-nav="progress">My progress</a>
+    <a href="#/learning" data-nav="learning">My learning</a>
   </nav>
 </header>
 <main id="main" tabindex="-1"></main>
@@ -34,6 +33,10 @@
 <script src="content/course-ai-at-work.js"></script>
 <script src="content/course-vibe-coding.js"></script>
 <script src="content/course-ai-marketing.js"></script>
+<script src="content/plus-ai-at-work.js"></script>
+<script src="content/plus-vibe-coding.js"></script>
+<script src="content/plus-ai-marketing.js"></script>
+<script src="js/catalog.js"></script>
 <script src="js/store.js"></script>
 <script src="js/player.js"></script>
 <script src="js/activities.js"></script>

@@ -1,8 +1,5 @@
 # Workbench
 
-Free, hands-on AI courses: narrated lessons, practice activities, quizzes and real-work assignments.
+Free, practical AI courses laid out like a real online course platform: AI at work, Vibe coding, and AI for marketing. Each course has 5 modules with narrated video lessons and transcripts, readings with a running case study, practice activities, graded quizzes, assignments and a final project.
 
-Courses: AI at work (the five skills), Vibe coding, AI for marketing. 15 lessons.
-
-Run locally: `python3 -m http.server` then open http://localhost:8000.
-Optional AI clips: `FAL_KEY=... node scripts/make-clips.mjs` (paid; see the script).
+Run locally with a server that supports range requests (for audio seeking), e.g. `npx http-server` or `python3 -m RangeHTTPServer`.
