@@ -1,4 +1,4 @@
-const CACHE = 'workbench-v3';
+const CACHE = 'workbench-v4';
 const CORE = ['./', 'index.html', 'styles.css', 'manifest.json', 'icons/icon.svg', 'icons/icon-192.png',
   'js/catalog.js', 'js/store.js', 'js/player.js', 'js/activities.js', 'js/sync.js', 'js/app.js', 'js/features.js',
   'content/course-ai-at-work.js', 'content/course-vibe-coding.js', 'content/course-ai-marketing.js',

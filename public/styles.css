@@ -601,3 +601,39 @@ blockquote{margin:2px 0 6px;padding-left:12px;border-left:3px solid var(--line);
   .tools{grid-template-columns:1fr 1fr}
   .rv-card{padding:18px 16px}
 }
+
+/* sign-in button + landing page */
+.topnav .acct-link{border:0}
+.acct-btn{flex:0 0 auto;display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:8px;background:var(--brand);color:#fff;font-weight:700;font-size:15px;text-decoration:none;margin-left:8px}
+.acct-btn:hover{background:var(--brand-d)}
+.acct-btn.on{background:var(--brand-d)}
+body[data-view="learn"] .acct-btn{margin-left:auto}
+.signin{background:var(--soft);border-bottom:1px solid var(--line);min-height:calc(100vh - 64px)}
+.signin-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center;padding-top:56px;padding-bottom:56px}
+.signin h1{font:700 clamp(32px,4vw,46px)/1.1 var(--serif);letter-spacing:-.015em}
+.signin .sub{font-size:19px;color:var(--ink2);margin:14px 0 24px;max-width:40ch}
+.signin .acct{background:#fff;max-width:460px}
+.btn.wide{width:100%}
+.skip-acct{margin-top:18px;color:var(--muted);font-size:15px}
+.skip-acct a{color:var(--brand);font-weight:700}
+.signin-why{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px}
+.why-art{position:relative;height:150px;margin-bottom:22px}
+.wa{position:absolute;width:52%;border-radius:10px;overflow:hidden;box-shadow:0 10px 24px rgba(20,30,28,.14)}
+.wa svg{width:100%;height:auto;aspect-ratio:16/9}
+.wa0{left:0;top:0}.wa1{left:24%;top:22px}.wa2{left:48%;top:44px}
+.signin-why h2{font:700 22px/1.25 var(--serif);margin-bottom:14px}
+.why-list{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.why-list li{display:flex;gap:12px;align-items:flex-start}
+.why-list svg{width:20px;height:20px;color:var(--ok);flex:0 0 20px;margin-top:3px}
+.why-list b{display:block}
+.why-list span{color:var(--muted);font-size:15px}
+@media (max-width:860px){.signin-in{grid-template-columns:1fr;gap:28px;padding-top:32px}.signin .acct{max-width:none}}
+@media (max-width:640px){
+  .top{flex-wrap:wrap}
+  .acct-btn{order:2;margin-left:auto;min-height:36px;padding:0 14px;font-size:14.5px}
+  .topnav{order:3}
+  .why-art{height:120px}
+}
+.why-art,.why-art[class]{height:auto;aspect-ratio:2.4}
+.wa0{top:0}.wa1{top:15%}.wa2{top:29%}
+@media (max-width:640px){.why-art{height:auto}}

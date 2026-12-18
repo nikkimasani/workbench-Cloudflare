@@ -236,16 +236,29 @@ window.Features = (function () {
       main.querySelector('.so').onclick = async () => { await Sync.signOut(); App.toast('Signed out. Your progress stays on this device.'); account(); };
       return;
     }
-    main.innerHTML = head('Sign in', 'Optional. Signing in keeps your progress, notes and review schedule in sync across your phone and computer. No password needed.') + `
-      <form class="acct" novalidate>
-        <label for="em">Email</label><input id="em" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required>
-        <div class="markrow left"><button class="btn" type="submit">Email me a sign-in link</button></div>
-        <p class="hint small">New here? The same link creates your account.</p>
-      </form>
-      <div class="acct step2" hidden><p>We sent a sign-in email to <b class="em2"></b>. Open it on this device and tap the link.</p>
-        <p class="hint">If the email shows a 6-digit code instead, enter it here.</p>
-        <div class="codeRow"><input class="code6" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="Code" aria-label="Sign-in code"><button class="btn vf">Sign in</button></div>
-        <p class="hint small">Didn’t get it? Check spam, or <button class="linkbtn again" type="button">send it again</button>.</p></div></div>`;
+    main.innerHTML = `<section class="signin"><div class="wrap signin-in">
+      <div class="signin-form">
+        <h1>Sign in to Workbench</h1>
+        <p class="sub">Pick up where you left off on any device. No password: we email you a link.</p>
+        <form class="acct" novalidate>
+          <label for="em">Email</label><input id="em" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required>
+          <div class="markrow left"><button class="btn wide" type="submit">Email me a sign-in link</button></div>
+          <p class="hint small">New here? The same link creates your free account.</p>
+        </form>
+        <div class="acct step2" hidden><p>We sent a sign-in email to <b class="em2"></b>. Open it on this device and tap the link.</p>
+          <p class="hint">If the email shows a 6-digit code instead, enter it here.</p>
+          <div class="codeRow"><input class="code6" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="Code" aria-label="Sign-in code"><button class="btn vf">Sign in</button></div>
+          <p class="hint small">Didn’t get it? Check spam, or <button class="linkbtn again" type="button">send it again</button>.</p></div>
+        <p class="skip-acct"><a href="#/">Continue without an account</a>. Your progress still saves on this device.</p>
+      </div>
+      <div class="signin-why">
+        <div class="why-art">${C.map((c, i) => `<div class="wa wa${i}">${Catalog.cover(c)}</div>`).join('')}</div>
+        <h2>What signing in keeps in sync</h2>
+        <ul class="why-list">
+          ${[['Course progress', 'Every completed video, reading, quiz and project.'], ['Notes and saved lessons', 'Timestamped notes and bookmarks on every device.'], ['Your review schedule', 'Spaced review picks up wherever you are.'], ['Certificates', 'Earned once, available everywhere you sign in.']].map(([t, d]) => `<li>${App.ICON.check}<div><b>${t}</b><span>${d}</span></div></li>`).join('')}
+        </ul>
+      </div>
+    </div></section>`;
     const form = main.querySelector('form'), s2 = main.querySelector('.step2');
     let email = '';
     const send = async () => {
